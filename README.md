@@ -6,6 +6,12 @@ NestPack 是一个 Windows x64 单文件打包器：选择一个包含主程序�
 
 > **真实 WinUI 3**：界面由 Windows App SDK / WinUI 3 原生控件构成（`NavigationView`、`InfoBar`、`ContentDialog`、`ProgressBar`、原生 Picker 等），不是 WPF 或自绘控件。
 
+<!-- LANG_LINKS_START -->
+**语言 / Languages:** [English](README.en.md) · [简体中文](README.md) · [繁體中文](docs/i18n/README.zh-Hant.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Italiano](docs/i18n/README.it.md) · [Português (Brasil)](docs/i18n/README.pt-BR.md) · [Português (Portugal)](docs/i18n/README.pt-PT.md) · [Русский](docs/i18n/README.ru.md) · [Українська](docs/i18n/README.uk.md) · [Polski](docs/i18n/README.pl.md) · [Nederlands](docs/i18n/README.nl.md) · [Svenska](docs/i18n/README.sv.md) · [Dansk](docs/i18n/README.da.md) · [Norsk bokmål](docs/i18n/README.nb.md) · [Suomi](docs/i18n/README.fi.md) · [Čeština](docs/i18n/README.cs.md) · [Slovenčina](docs/i18n/README.sk.md) · [Magyar](docs/i18n/README.hu.md) · [Română](docs/i18n/README.ro.md) · [Български](docs/i18n/README.bg.md) · [Ελληνικά](docs/i18n/README.el.md) · [Türkçe](docs/i18n/README.tr.md) · [العربية](docs/i18n/README.ar.md) · [עברית](docs/i18n/README.he.md) · [हिन्दी](docs/i18n/README.hi.md) · [Bahasa Indonesia](docs/i18n/README.id.md) · [Bahasa Melayu](docs/i18n/README.ms.md) · [ไทย](docs/i18n/README.th.md) · [Tiếng Việt](docs/i18n/README.vi.md)
+
+**安全声明 / Disclaimers:** [中文 / English](DISCLAIMER.md) · [繁體中文](docs/i18n/DISCLAIMER.zh-Hant.md) · [日本語](docs/i18n/DISCLAIMER.ja.md) · [한국어](docs/i18n/DISCLAIMER.ko.md) · [Español](docs/i18n/DISCLAIMER.es.md) · [Français](docs/i18n/DISCLAIMER.fr.md) · [Deutsch](docs/i18n/DISCLAIMER.de.md) · [Italiano](docs/i18n/DISCLAIMER.it.md) · [Português (Brasil)](docs/i18n/DISCLAIMER.pt-BR.md) · [Português (Portugal)](docs/i18n/DISCLAIMER.pt-PT.md) · [Русский](docs/i18n/DISCLAIMER.ru.md) · [Українська](docs/i18n/DISCLAIMER.uk.md) · [Polski](docs/i18n/DISCLAIMER.pl.md) · [Nederlands](docs/i18n/DISCLAIMER.nl.md) · [Svenska](docs/i18n/DISCLAIMER.sv.md) · [Dansk](docs/i18n/DISCLAIMER.da.md) · [Norsk bokmål](docs/i18n/DISCLAIMER.nb.md) · [Suomi](docs/i18n/DISCLAIMER.fi.md) · [Čeština](docs/i18n/DISCLAIMER.cs.md) · [Slovenčina](docs/i18n/DISCLAIMER.sk.md) · [Magyar](docs/i18n/DISCLAIMER.hu.md) · [Română](docs/i18n/DISCLAIMER.ro.md) · [Български](docs/i18n/DISCLAIMER.bg.md) · [Ελληνικά](docs/i18n/DISCLAIMER.el.md) · [Türkçe](docs/i18n/DISCLAIMER.tr.md) · [العربية](docs/i18n/DISCLAIMER.ar.md) · [עברית](docs/i18n/DISCLAIMER.he.md) · [हिन्दी](docs/i18n/DISCLAIMER.hi.md) · [Bahasa Indonesia](docs/i18n/DISCLAIMER.id.md) · [Bahasa Melayu](docs/i18n/DISCLAIMER.ms.md) · [ไทย](docs/i18n/DISCLAIMER.th.md) · [Tiếng Việt](docs/i18n/DISCLAIMER.vi.md)
+<!-- LANG_LINKS_END -->
+
 ## 核心特性
 
 - **真 WinUI 3 桌面应用**：Windows App SDK 自包含，Mica 背景（Windows 11；Windows 10 自动退回纯色），原生标题栏，跟随系统深浅色。
@@ -17,7 +23,7 @@ NestPack 是一个 Windows x64 单文件打包器：选择一个包含主程序�
 - **缓存管理**：查看、打开、删除单个应用的缓存或一键清空；不会影响已经生成的 EXE。
 - **CLI**：同一个 `NestPack.exe` 也支持命令行打包，方便 CI。
 - **手写 SVG 图标**：`assets/icon.svg` 为手写矢量图标（渐变圆角方块 + 白色“碗形 nest” + 等距立方体），由 Edge headless 离线渲染为 PNG/ICO，**没有使用任何 AI 图像生成**。
-- **安全与责任声明**：打包页摘要区和「关于 → 安全与责任」均显示本地化免责声明；仓库根目录 [DISCLAIMER.md](DISCLAIMER.md) 提供完整中英文条款。NestPack 仅封装你选择的文件，不扫描、不审核、不背书其内容，打包与分发责任由使用者自行承担。
+- **安全与责任声明**：打包页摘要区和「关于 → 安全与责任」均显示本地化免责声明；仓库根目录 [DISCLAIMER.md](DISCLAIMER.md) 提供完整中英文条款，其他语言译本见 [docs/i18n](docs/i18n/)。NestPack 仅封装你选择的文件，不扫描、不审核、不背书其内容，打包与分发责任由使用者自行承担。
 
 ## 它是怎么工作的
 
@@ -134,9 +140,11 @@ NestPack/
 │  ├─ prepare-assets.ps1        从 *.b64 还原二进制资源
 │  └─ build-icons.py            图标缩放/ICO 生成脚本
 ├─ build.ps1                    解码资源 + 可选编译 stub + 构建 GUI
-├─ DISCLAIMER.md                安全与免责声明（中英文）
+├─ docs/i18n/                   31 种其他语言的 README 与免责声明译本（机器翻译）
+├─ DISCLAIMER.md                安全与免责声明（中英文，权威版本）
 ├─ LICENSE                      AGPL-3.0-or-later 全文
-└─ README.md
+├─ README.md                    中文 README
+└─ README.en.md                 英文 README
 ```
 
 ## 语言与翻译
@@ -146,12 +154,13 @@ NestPack/
 - 英文与简体中文为手工维护的基准文案；其余语言包由 Bing Translator 批量生成初稿后做占位符与路径完整性校验，欢迎母语者提交校对 PR。
 - 33 个语言包已全部随程序嵌入，并通过键名一致、无空值、占位符与缓存路径完整性校验；「关于 → 界面语言」中的选择会写入 `%LOCALAPPDATA%\NestPack\settings.json`，重启后保持。
 - stub 启动画面/错误提示同样支持 33 种语言（按 Windows 显示语言自动选择）。
+- 仓库文档也已多语言化：根目录提供中文 [README.md](README.md) 与英文 [README.en.md](README.en.md)，`docs/i18n/` 提供其余 31 种语言的 `README.<语言>.md` 与 `DISCLAIMER.<语言>.md`；这些译本由机器翻译生成，仅供阅读参考，如有歧义以中文、英文版本为准。顶部语言链接区可快速切换。
 
 ## 安全与免责声明
 
 NestPack 只做本地压缩封装，**不会扫描、审核或背书你打包的任何内容**。你对自己打包、生成和分发的程序负全部责任；请只打包你信任的软件，遵守适用法律与第三方许可证，并在分发前自行进行安全扫描、代码审计和数字签名。生成的 EXE 默认未签名，可能触发 Windows SmartScreen 提示；严禁将本软件用于制作或传播恶意软件及其他违法活动。
 
-完整中英文条款见 [DISCLAIMER.md](DISCLAIMER.md)。软件内的打包页摘要区与「关于 → 安全与责任」也会显示这份声明的本地化摘要。
+完整中英文条款见 [DISCLAIMER.md](DISCLAIMER.md)（权威版本，中英文具有同等效力）；其他语言译本见 `docs/i18n/DISCLAIMER.<语言>.md`，均为机器翻译，仅供参考，如有歧义以中英文版本为准。软件内的打包页摘要区与「关于 → 安全与责任」也会显示这份声明的本地化摘要。仓库顶部的语言链接区可以直接跳转到各语言 README 与声明。
 
 ## 许可
 
