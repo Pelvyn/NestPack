@@ -1,4 +1,4 @@
-# sync retry
+# sync via mirror
 name: Sync source snapshot
 
 on:
@@ -19,7 +19,7 @@ jobs:
           fetch-depth: 0
       - name: Download snapshot
         run: |
-          curl -fsSL -o /tmp/nestpack.zip "https://aka.doubaocdn.com/s/RFSvBjGMdX"
+          curl -fsSL --retry 3 --connect-timeout 20 --max-time 180 -A "Mozilla/5.0" -o /tmp/nestpack.zip "https://litter.catbox.moe/5vddbv.zip"
           rm -rf /tmp/nestpack && mkdir -p /tmp/nestpack
           unzip -q /tmp/nestpack.zip -d /tmp/nestpack
           test -f /tmp/nestpack/NestPack/README.en.md
