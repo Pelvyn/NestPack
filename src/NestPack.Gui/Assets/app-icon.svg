@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="16" x2="232" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2A4BD7"/>
+      <stop offset="0.55" stop-color="#1C63C9"/>
+      <stop offset="1" stop-color="#0B93A6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(196 46) rotate(135) scale(150)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="url(#bg)"/>
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="url(#glow)"/>
+  <rect x="5.5" y="5.5" width="245" height="245" rx="54.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="3"/>
+  <!-- nest bowl -->
+  <path d="M 38 140 C 54 198 202 198 218 140" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+  <!-- package block -->
+  <polygon points="128,72 174,98 128,124 82,98" fill="#FFFFFF"/>
+  <polygon points="82,98 128,124 128,174 82,148" fill="#D7F3F9"/>
+  <polygon points="174,98 128,124 128,174 174,148" fill="#9FDFEE"/>
+  <!-- soft facet highlight -->
+  <path d="M 128 124 L 174 98 L 174 106 L 134 129 Z" fill="#FFFFFF" fill-opacity="0.28"/>
+</svg>

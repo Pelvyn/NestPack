@@ -1,0 +1,30 @@
+# Build outputs
+bin/
+obj/
+*.user
+*.suo
+*.tmp
+*.log
+
+# Generated binary assets (decoded from src/NestPack.Gui/Assets/*.b64)
+src/NestPack.Gui/Assets/app.ico
+src/NestPack.Gui/Assets/app-icon.png
+src/NestPack.Gui/Assets/stub.exe
+
+# Stub build intermediates (keep the final stub.exe under src/NestPack.Gui/Assets)
+src/NestPack.Stub/*.o
+src/NestPack.Stub/*.res
+src/NestPack.Stub/nestpack_stub.exe
+
+# Verification spike and scratch
+_spike/
+tests/out/
+tests/screenshots/
+*.nestpack.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+.vscode/
