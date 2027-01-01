@@ -1,3 +1,4 @@
+# sync retry
 name: Sync source snapshot
 
 on:
