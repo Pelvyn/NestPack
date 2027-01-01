@@ -19,7 +19,7 @@ NestPack 是一个 Windows x64 单文件打包器：选择一个包含主程序�
 - **首次准备一次，之后零解压**：原生 C++ 启动器（stub）首次启动时校验并释放到 `%LOCALAPPDATA%\NestPack\Cache\<指纹>\`，之后启动直接 `CreateProcess` 主程序，不再解压、不再重复校验。
 - **主程序自由选择**：文件夹里若有多个 `.exe`，可在列表中指定哪一个作为启动目标（启动器或应用本体均可）。
 - **图标与版本信息**：默认从主程序提取图标；也可以选择自己的 `.ico`；把应用名、版本号写入生成 EXE 的 `RT_VERSION` 与图标资源。
-- **33 种界面语言**：English、简体中文、繁體中文、日本語、한국어、Español、Français、Deutsch、Italiano、Português (Brasil/Portugal)、Русский、Українська、Polski、Nederlands、Svenska、Dansk、Norsk bokmål、Suomi、Čeština、Slovenčina、Magyar、Română、Български、Ελληνικά、Türkçe、العربية、עברית、हिन्दी、Bahasa Indonesia、Bahasa Melayu、ไทย、Tiếng Việt。默认跟随 Windows 显示语言，也可以在「关于 → 界面语言」里手动切换；阿拉伯语自动 RTL。
+- **33 种界面语言**：English、简体中文、繁體中文、日本語、한국어、Español、Français、Deutsch、Italiano、Português (Brasil/Portugal)、Русский、Українська、Polski、Nederlands、Svenska、Dansk、Norsk bokmål、Suomi、Čeština、Slovenčina、Magyar、Română、Български、Ελληνικά、Türkçe、العربية、עברית、हिन्दी、Bahasa Indonesia、Bahasa Melayu、ไทย、Tiếng Việt。**默认语言只使用中文或英文**：中文 Windows 默认简体/繁体中文，其他系统默认英文；其余 31 种语言可在「关于 → 界面语言」手动选择；阿拉伯语自动 RTL。
 - **缓存管理**：查看、打开、删除单个应用的缓存或一键清空；不会影响已经生成的 EXE。
 - **CLI**：同一个 `NestPack.exe` 也支持命令行打包，方便 CI。
 - **手写 SVG 图标**：`assets/icon.svg` 为手写矢量图标（渐变圆角方块 + 白色“碗形 nest” + 等距立方体），由 Edge headless 离线渲染为 PNG/ICO，**没有使用任何 AI 图像生成**。
@@ -152,8 +152,8 @@ NestPack/
 - 语言包位于 `src/NestPack.Gui/Localization/Locales/*.json`，文件名即语言代码，作为嵌入资源打包。
 - 共 33 种：`en`、`zh-Hans`、`zh-Hant`、`ja`、`ko`、`es`、`fr`、`de`、`it`、`pt-BR`、`pt-PT`、`ru`、`uk`、`pl`、`nl`、`sv`、`da`、`nb`、`fi`、`cs`、`sk`、`hu`、`ro`、`bg`、`el`、`tr`、`ar`、`he`、`hi`、`id`、`ms`、`th`、`vi`。
 - 英文与简体中文为手工维护的基准文案；其余语言包由 Bing Translator 批量生成初稿后做占位符与路径完整性校验，欢迎母语者提交校对 PR。
-- 33 个语言包已全部随程序嵌入，并通过键名一致、无空值、占位符与缓存路径完整性校验；「关于 → 界面语言」中的选择会写入 `%LOCALAPPDATA%\NestPack\settings.json`，重启后保持。
-- stub 启动画面/错误提示同样支持 33 种语言（按 Windows 显示语言自动选择）。
+- 33 个语言包已全部随程序嵌入，并通过键名一致、无空值、占位符与缓存路径完整性校验；「关于 → 界面语言」中的选择会写入 `%LOCALAPPDATA%\NestPack\settings.json`，重启后保持。未保存设置时，界面默认语言为中文（中文 Windows）或英文（其他系统），不会自动选择其他 31 种语言。
+- stub 启动画面/错误提示默认同样为中文或英文（中文 Windows 用中文，其他系统用英文）。
 - 仓库文档也已多语言化：根目录提供中文 [README.md](README.md) 与英文 [README.en.md](README.en.md)，`docs/i18n/` 提供其余 31 种语言的 `README.<语言>.md` 与 `DISCLAIMER.<语言>.md`；这些译本由机器翻译生成，仅供阅读参考，如有歧义以中文、英文版本为准。顶部语言链接区可快速切换。
 
 ## 安全与免责声明

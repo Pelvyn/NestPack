@@ -71,43 +71,12 @@ static int g_lang = 0;
 
 static int ResolveLangId() {
     LANGID id = GetUserDefaultUILanguage();
-    switch (PRIMARYLANGID(id)) {
-        case LANG_CHINESE:
-            return (SUBLANGID(id) == SUBLANG_CHINESE_SIMPLIFIED ||
-                    SUBLANGID(id) == SUBLANG_CHINESE_SINGAPORE) ? 1 : 2;
-        case LANG_ENGLISH: return 0;
-        case LANG_JAPANESE: return 3;
-        case LANG_KOREAN: return 4;
-        case LANG_SPANISH: return 5;
-        case LANG_FRENCH: return 6;
-        case LANG_GERMAN: return 7;
-        case LANG_ITALIAN: return 8;
-        case LANG_PORTUGUESE:
-            return SUBLANGID(id) == SUBLANG_PORTUGUESE_BRAZILIAN ? 9 : 10;
-        case LANG_RUSSIAN: return 11;
-        case LANG_UKRAINIAN: return 12;
-        case LANG_POLISH: return 13;
-        case LANG_DUTCH: return 14;
-        case LANG_SWEDISH: return 15;
-        case LANG_DANISH: return 16;
-        case LANG_NORWEGIAN: return 17;
-        case LANG_FINNISH: return 18;
-        case LANG_CZECH: return 19;
-        case LANG_SLOVAK: return 20;
-        case LANG_HUNGARIAN: return 21;
-        case LANG_ROMANIAN: return 22;
-        case LANG_BULGARIAN: return 23;
-        case LANG_GREEK: return 24;
-        case LANG_TURKISH: return 25;
-        case LANG_ARABIC: return 26;
-        case LANG_HEBREW: return 27;
-        case LANG_HINDI: return 28;
-        case LANG_INDONESIAN: return 29;
-        case LANG_MALAY: return 30;
-        case LANG_THAI: return 31;
-        case LANG_VIETNAMESE: return 32;
-        default: return 0;
+    if (PRIMARYLANGID(id) == LANG_CHINESE) {
+        return (SUBLANGID(id) == SUBLANG_CHINESE_SIMPLIFIED ||
+                SUBLANGID(id) == SUBLANG_CHINESE_SINGAPORE) ? 1 : 2;
     }
+    // Default to English on non-Chinese Windows; the other 31 languages remain selectable in the GUI.
+    return 0;
 }
 
 static const wchar_t* SplashFontFamily() {

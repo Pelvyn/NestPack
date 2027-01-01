@@ -78,6 +78,7 @@ public static class Loc
         return null;
     }
 
+    /// <summary>Default language for "auto": Chinese on Chinese Windows, English on all other systems.</summary>
     public static string DetectSystemLanguage()
     {
         try
@@ -85,7 +86,7 @@ public static class Loc
             foreach (string tag in Windows.Globalization.ApplicationLanguages.Languages)
             {
                 string? match = MatchTag(tag);
-                if (match is not null) return match;
+                return match is "zh-Hans" or "zh-Hant" ? match : "en";
             }
         }
         catch
@@ -96,7 +97,7 @@ public static class Loc
         try
         {
             string? match = MatchTag(CultureInfo.CurrentUICulture.Name);
-            if (match is not null) return match;
+            return match is "zh-Hans" or "zh-Hant" ? match : "en";
         }
         catch
         {
