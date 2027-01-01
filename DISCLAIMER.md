@@ -2,6 +2,9 @@
 
 NestPack（以下简称“本软件”）是一个本地单文件打包工具，仅将用户选择的文件夹压缩封装为可执行文件。本软件不审核、不扫描、不认可、不背书用户打包、生成或分发的任何内容。
 
+> 中文与英文版本具有同等效力；软件界面中的其他语言版本为机器翻译，仅供参考，如有歧义以本文件中英文版本为准。
+> The Chinese and English versions are authoritative; other language translations in the app are machine-generated for reference only.
+
 ## 中文
 
 1. **用户责任**：您对使用本软件打包的软件、生成的可执行文件以及后续的分发、运行行为负全部责任。您应确保您拥有打包和分发相关内容所需的一切权利，并遵守所有适用法律法规及第三方许可证。
